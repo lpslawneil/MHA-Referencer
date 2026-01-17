@@ -1,0 +1,832 @@
+{
+  "projectName": "MHA 2025 Changes Guide",
+  "branchName": "feature/mha-2025-guide",
+  "description": "A mobile and web application to help health and social care professionals, advocates, and families understand all changes made to the Mental Health Act 1983 by the Mental Health Act 2025. Covers England and Wales with implementation timeline tracking.",
+  "techStack": {
+    "frontend": "React Native (mobile) + Next.js (web)",
+    "backend": "Node.js with Express",
+    "database": "PostgreSQL with Prisma ORM",
+    "hosting": "Vercel (web) + Expo (mobile builds)",
+    "styling": "Tailwind CSS with custom LPS Law branding"
+  },
+  "branding": {
+    "primaryColor": "#000000",
+    "secondaryColor": "#C0C0C0",
+    "accentColor": "#A89673",
+    "backgroundColor": "#FFFFFF",
+    "brandName": "LPS Law"
+  },
+  "targetAudience": [
+    "Approved Mental Health Professionals (AMHPs)",
+    "Psychiatrists and Responsible Clinicians",
+    "Mental Health Nurses",
+    "Social Workers",
+    "Independent Mental Health Advocates (IMHAs)",
+    "Hospital Managers",
+    "Tribunal Members",
+    "Families and Carers (simplified view)"
+  ],
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Project Setup and Infrastructure",
+      "priority": 1,
+      "description": "Set up monorepo with Next.js web app and React Native mobile app sharing common components and data",
+      "acceptanceCriteria": [
+        "Monorepo structure with /apps/web, /apps/mobile, /packages/shared",
+        "Next.js 14+ web application with App Router",
+        "React Native app with Expo",
+        "Shared component library in /packages/ui",
+        "Tailwind CSS configured with LPS Law brand colors (#000000, #C0C0C0, #A89673, #FFFFFF)",
+        "TypeScript configured across all packages",
+        "ESLint and Prettier configured",
+        "Basic navigation structure in place"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-002",
+      "title": "Database Schema and Content Model",
+      "priority": 1,
+      "description": "Design and implement database schema for storing MHA changes, sections, and cross-references",
+      "acceptanceCriteria": [
+        "PostgreSQL database with Prisma schema",
+        "Tables: sections, changes, topics, roles, crossReferences, caselaw, implementationDates",
+        "Section model includes: MHA1983 section number, title, original text summary, amended text summary, changeType (new/amended/repealed)",
+        "Change model links to: MHA2025 section making the change, affected MHA1983 section, topic tags, role tags",
+        "CrossReference model for: Mental Capacity Act 2005, Care Act 2014, Human Rights Act 1998, Children Act 1989, Code of Practice",
+        "Implementation dates model with: provision, commencement date, commencement order reference, status (in force/not yet in force)",
+        "Seed script structure ready for content population"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-003",
+      "title": "Navigation System - By Topic",
+      "priority": 2,
+      "description": "Implement topic-based navigation for browsing changes",
+      "acceptanceCriteria": [
+        "Topic categories implemented: Code of Practice Principles, Autism and Learning Disability, Grounds for Detention, Grounds for CTOs, Appropriate Medical Treatment, Responsible Clinician, Treatment and Consent, Community Treatment Orders, Nominated Persons (replacing Nearest Relative), Detention Periods, Tribunal Applications and References, Discharge Processes, Criminal Proceedings Patients, Independent Mental Health Advocates, After-care (s117), Places of Safety, Transfers to Hospital",
+        "Each topic displays list of relevant changes",
+        "Visual indicators showing England-only, Wales-only, or both jurisdictions",
+        "Change count badges on topic cards",
+        "Smooth animations on navigation"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-004",
+      "title": "Navigation System - By Section Number",
+      "priority": 2,
+      "description": "Implement section-number based navigation for MHA 1983 sections",
+      "acceptanceCriteria": [
+        "Hierarchical list of MHA 1983 Parts (I through X)",
+        "Expandable sections within each Part",
+        "Visual indicator for sections that are: unchanged, amended, new, repealed",
+        "Quick jump to section by number input",
+        "Search within section titles",
+        "Links from MHA 1983 section to the MHA 2025 section that amends it"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-005",
+      "title": "Navigation System - By Role",
+      "priority": 2,
+      "description": "Implement role-based filtering to show changes relevant to specific professionals",
+      "acceptanceCriteria": [
+        "Role selector with: AMHP, Responsible Clinician, Mental Health Nurse, Hospital Manager, Tribunal Member, IMHA, Social Worker, Family/Carer",
+        "Filtered view showing only changes relevant to selected role",
+        "Role-specific summaries explaining practical implications",
+        "Option to compare changes across multiple roles",
+        "Family/Carer view triggers simplified language mode"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-006",
+      "title": "Change Detail View - Professional Mode",
+      "priority": 2,
+      "description": "Detailed view of each change with full professional information",
+      "acceptanceCriteria": [
+        "Clear display of: what the law was (MHA 1983), what it is now (as amended by MHA 2025)",
+        "Side-by-side comparison view option",
+        "Highlighted text showing exact changes (insertions, deletions, substitutions)",
+        "Implementation status with date (in force now / from [date] / not yet in force)",
+        "Link to full legislation on legislation.gov.uk",
+        "Related case law section with case names and citations",
+        "Cross-references to other legislation (MCA 2005, Care Act, HRA, Children Act)",
+        "Practical implications summary",
+        "Tags for topic, role, jurisdiction (England/Wales/both)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-007",
+      "title": "Change Detail View - Simplified Mode",
+      "priority": 2,
+      "description": "Plain English version of changes for families and carers",
+      "acceptanceCriteria": [
+        "Toggle to switch between professional and simplified view",
+        "Plain English explanation of the change",
+        "Jargon-buster: clickable terms that expand to show definitions",
+        "Glossary of key terms: detention, section, tribunal, CTO, AMHP, Responsible Clinician, Nominated Person, etc.",
+        "What this means for your family member section",
+        "Who to contact for help section",
+        "Larger text option for accessibility"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-008",
+      "title": "Implementation Timeline Feature",
+      "priority": 2,
+      "description": "Show when provisions come into force",
+      "acceptanceCriteria": [
+        "Visual timeline showing commencement dates",
+        "Filter by: in force now, coming into force within 3/6/12 months, not yet commenced",
+        "Link to government implementation timeline page",
+        "List view grouped by commencement date",
+        "Clear labeling: 'In force from [date]' or 'Not yet in force - awaiting commencement order'",
+        "Provisions that came into force on Royal Assent (18 Dec 2025) clearly marked",
+        "Provisions with 2-month automatic commencement marked"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-009",
+      "title": "Search Functionality",
+      "priority": 2,
+      "description": "Full-text search across all content",
+      "acceptanceCriteria": [
+        "Search bar prominent in header",
+        "Search across: section numbers, section titles, change descriptions, topic names",
+        "Search suggestions/autocomplete",
+        "Highlighted search terms in results",
+        "Filter search results by: topic, section, role, implementation status",
+        "Recent searches saved locally",
+        "No results state with helpful suggestions"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-010",
+      "title": "Bookmarks and Favorites",
+      "priority": 3,
+      "description": "Allow users to save frequently accessed changes",
+      "acceptanceCriteria": [
+        "Bookmark icon on each change detail view",
+        "Bookmarks saved to local storage (no account required)",
+        "Bookmarks page showing all saved items",
+        "Ability to remove bookmarks",
+        "Export bookmarks list as PDF",
+        "Bookmarks persist across sessions"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-011",
+      "title": "Interactive Flowcharts - Admission Processes",
+      "priority": 3,
+      "description": "Clickable flowcharts for admission procedures showing old vs new",
+      "acceptanceCriteria": [
+        "Section 2 admission flowchart with new grounds (serious harm test)",
+        "Section 3 admission flowchart with new grounds and psychiatric disorder requirement",
+        "Section 4 emergency admission flowchart",
+        "Each step clickable to show: old process, new process, what changed",
+        "Visual distinction between England and Wales where different",
+        "Decision points clearly marked",
+        "Time limits clearly shown",
+        "Print/export flowchart as PDF"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-012",
+      "title": "Interactive Flowcharts - CTO Processes",
+      "priority": 3,
+      "description": "Clickable flowcharts for Community Treatment Order procedures",
+      "acceptanceCriteria": [
+        "CTO creation flowchart with new criteria and community clinician role",
+        "CTO recall flowchart",
+        "CTO revocation flowchart",
+        "CTO extension flowchart with new consultation requirements",
+        "Role of Nominated Person in objecting to CTOs",
+        "Each step clickable with old/new comparison",
+        "Clear time limits",
+        "Print/export as PDF"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-013",
+      "title": "Interactive Flowcharts - Nominated Person",
+      "priority": 3,
+      "description": "Flowcharts explaining the new Nominated Person system replacing Nearest Relative",
+      "acceptanceCriteria": [
+        "Appointment by patient flowchart (Part 1 Schedule A1)",
+        "Appointment by AMHP flowchart (Part 2 Schedule A1) for incapacitated patients",
+        "Termination of appointment flowchart",
+        "Court removal of Nominated Person flowchart (s30B)",
+        "Comparison chart: Nearest Relative vs Nominated Person powers",
+        "Age requirements clearly shown (patient 16+, NP 16+ if patient 16+, NP 18+ if patient under 16)",
+        "Special rules for children and young people",
+        "Print/export as PDF"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-014",
+      "title": "Interactive Flowcharts - Treatment Consent",
+      "priority": 3,
+      "description": "Flowcharts for treatment consent requirements under Part 4",
+      "acceptanceCriteria": [
+        "New s57A flowchart - treatment without consent requiring SOAD and compelling reason",
+        "Updated s58 flowchart - reduced period (2 months not 3)",
+        "s58A ECT flowchart with new urgent treatment provisions (s62ZA)",
+        "New s56A making treatment decisions flowchart",
+        "Decision tree: when is SOAD required?",
+        "Interaction with advance decisions and LPAs",
+        "Clear distinction between capacitous refusal and incapacitous patients",
+        "Print/export as PDF"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-015",
+      "title": "Interactive Flowcharts - Tribunal Applications",
+      "priority": 3,
+      "description": "Flowcharts for tribunal application periods and references",
+      "acceptanceCriteria": [
+        "New application periods flowchart: s2 (21 days not 14), s3 (3 months not 6)",
+        "Automatic referral periods flowchart",
+        "Restricted patient tribunal flowchart including DoL conditions",
+        "Conditionally discharged patient flowchart with new DoL provisions",
+        "Manager's duty to refer flowchart (amended s68)",
+        "Grounds for discharge flowchart (amended s72)",
+        "Print/export as PDF"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-016",
+      "title": "Interactive Flowcharts - Autism and Learning Disability",
+      "priority": 3,
+      "description": "Flowcharts explaining new rules for autism and learning disability",
+      "acceptanceCriteria": [
+        "Flowchart: Can someone be detained under s3 based on autism/LD? (Answer: No - psychiatric disorder only)",
+        "Guardianship flowchart for autism/LD (still permitted with serious behavioural consequences)",
+        "Care and Treatment Review process flowchart (s125A children, s125B adults)",
+        "ICB register flowchart (s125D)",
+        "Definition comparison: learning disability, autism, psychiatric disorder",
+        "Transitional provisions for existing patients",
+        "Print/export as PDF"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-017",
+      "title": "Interactive Flowcharts - Part 3 Patients",
+      "priority": 3,
+      "description": "Flowcharts for patients in criminal proceedings",
+      "acceptanceCriteria": [
+        "Hospital order (s37) flowchart with relevant disorder definition",
+        "Restriction order (s41) flowchart",
+        "Conditional discharge flowchart including new DoL conditions (s42, s73)",
+        "Transfer direction flowchart (s47, s48) with 28-day target (s47A, s48A)",
+        "New places of safety provisions (no police stations/prisons)",
+        "Remand provisions (s35, s36) with Schedule A2 modifications for Channel Islands/IoM",
+        "Print/export as PDF"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-018",
+      "title": "Content Population - Code of Practice Principles",
+      "priority": 1,
+      "description": "Populate database with Code of Practice changes (MHA 2025 ss1-2)",
+      "acceptanceCriteria": [
+        "s118(2B) new principles table: Choice and autonomy, Least restriction, Therapeutic benefit, Person as individual",
+        "Wales provisions: s118 amendments for appropriate national authority",
+        "Welsh Ministers' code laying procedure (new s118(5A)-(5C))",
+        "Cross-reference to existing Code of Practice chapters",
+        "Link to Code of Practice on gov.uk",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-019",
+      "title": "Content Population - Autism and Learning Disability",
+      "priority": 1,
+      "description": "Populate database with autism and LD changes (MHA 2025 ss3-4, Sch 1)",
+      "acceptanceCriteria": [
+        "New definitions in s1(2): autism, learning disability, psychiatric disorder",
+        "Amended s1(2A): serious behavioural consequences definition",
+        "s3 restriction: cannot detain under s3 for autism/LD alone",
+        "New Part 8A: Care, Education and Treatment Reviews (s125A-G)",
+        "ICB registers (s125D-E)",
+        "Guardianship still available for autism/LD with serious behavioural consequences (s7)",
+        "Schedule 1 Part 3 amendments for Part 3 patients",
+        "All cross-references to Children and Families Act 2014, Care Act 2014",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-020",
+      "title": "Content Population - Grounds for Detention",
+      "priority": 1,
+      "description": "Populate database with new detention grounds (MHA 2025 ss5-7)",
+      "acceptanceCriteria": [
+        "s2(2) new grounds: serious harm test, nature/degree/likelihood",
+        "s3(2) new grounds: psychiatric disorder, serious harm, necessity, can only be provided under detention",
+        "s5(4) new grounds for nurses holding power",
+        "s20(4) new renewal grounds",
+        "s17A(5) new CTO criteria",
+        "s72 tribunal discharge grounds aligned to new criteria",
+        "Old vs new comparison for each section",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-021",
+      "title": "Content Population - Appropriate Medical Treatment",
+      "priority": 1,
+      "description": "Populate database with appropriate treatment changes (MHA 2025 ss8-9)",
+      "acceptanceCriteria": [
+        "New s1A definition: reasonable prospect of alleviating/preventing worsening",
+        "Removal of old s3(4) definition",
+        "s145 interpretation updates",
+        "Consequential amendments to ss57, 58, 58A, 62A, 63, 64",
+        "s50, 51, 52, 53: change from effective to appropriate medical treatment",
+        "Cross-reference to therapeutic benefit principle",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-022",
+      "title": "Content Population - Responsible Clinician",
+      "priority": 1,
+      "description": "Populate database with RC nomination changes (MHA 2025 s10)",
+      "acceptanceCriteria": [
+        "s34(1) new definition: nominated by managers",
+        "New definition of relevant hospital",
+        "Consequential amendments to ss36, 37, 38, 44, 45A, 55, 64, 134",
+        "Practical implications for hospital management",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-023",
+      "title": "Content Population - Treatment Provisions",
+      "priority": 1,
+      "description": "Populate database with treatment changes (MHA 2025 ss11-20)",
+      "acceptanceCriteria": [
+        "New s56A: making treatment decisions (consultation requirements)",
+        "New s56B: SOAD appointment process",
+        "New s57A: treatment without consent - SOAD + compelling reason",
+        "s58 amendments: reduced to 2 months, capacity language",
+        "s58A amendments: ECT changes",
+        "s61: review of treatment amendments",
+        "s62: urgent treatment amendments",
+        "New s62ZA-C: urgent ECT procedures",
+        "s63: treatment not requiring consent amendments",
+        "s119: remote assessment provisions",
+        "Capacity vs competence (s64 amendments for under 16s)",
+        "Interaction with MCA advance decisions and LPAs",
+        "All cross-references to Mental Capacity Act 2005",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-024",
+      "title": "Content Population - Care and Treatment Plans",
+      "priority": 1,
+      "description": "Populate database with care plan requirements (MHA 2025 s21)",
+      "acceptanceCriteria": [
+        "New s130ZA: duty to prepare care and treatment plan",
+        "Who it applies to: detained, guardianship, community patients",
+        "Content requirements per regulations",
+        "Review triggers including tribunal notification",
+        "New s130ZB: monitoring duty",
+        "Cross-reference to CETRs for autism/LD patients",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-025",
+      "title": "Content Population - Community Treatment Orders",
+      "priority": 1,
+      "description": "Populate database with CTO changes (MHA 2025 ss22-23)",
+      "acceptanceCriteria": [
+        "New community clinician role (s34(1))",
+        "s17A(4): new consultation requirements",
+        "New s17AA: nominated person consultation and objection rights",
+        "s17B amendments: conditions must be necessary (not just appropriate)",
+        "s17E: recall consultation with community clinician",
+        "s17F: revocation consultation",
+        "s20A: extension consultation requirements",
+        "s72(3B): tribunal power to recommend reconsidering conditions",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-026",
+      "title": "Content Population - Nominated Persons",
+      "priority": 1,
+      "description": "Populate database with Nominated Person provisions (MHA 2025 ss24-28, Sch 2)",
+      "acceptanceCriteria": [
+        "New s30A and Schedule A1 introduction",
+        "Part 1 Sch A1: patient appointment (paras 1-6)",
+        "Part 2 Sch A1: AMHP appointment for incapacitated (paras 7-17)",
+        "Formality requirements: written, witnessed by health/care professional or IMHA",
+        "Age requirements: patient 16+, NP varies by patient age",
+        "Selection rules for AMHP appointments (paras 9-11)",
+        "Duration and termination provisions",
+        "New s30B: court power to terminate",
+        "s11 amendments: consultation and objection rights",
+        "s25 amendments: discharge restrictions",
+        "s19 amendments: transfer consultation",
+        "Complete repeal of ss26-30 (nearest relative provisions)",
+        "All consequential amendments",
+        "Comparison table: NR powers vs NP powers",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-027",
+      "title": "Content Population - Detention Periods",
+      "priority": 1,
+      "description": "Populate database with detention period changes (MHA 2025 s29)",
+      "acceptanceCriteria": [
+        "s20(1)-(2A) new structure: initial 3 months, then 3 months, then 6 months, then yearly",
+        "s19(2A): transfer resets detention clock",
+        "Schedule 1 Part 1 amendments for Part 3 patients (paras 5B-6)",
+        "Comparison table: old periods vs new periods",
+        "Timeline visualization",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-028",
+      "title": "Content Population - Tribunal Periods",
+      "priority": 1,
+      "description": "Populate database with tribunal application period changes (MHA 2025 ss30-33)",
+      "acceptanceCriteria": [
+        "s66(2) amendments: s2 now 21 days (was 14), s3/guardianship now 3 months (was 6)",
+        "s68 amendments: automatic referral periods restructured",
+        "s68(4A): new relevant periods defined",
+        "s68(6): 12-month backstop reference",
+        "Removal of s68A",
+        "s71: restricted patient references amended",
+        "s75: conditionally discharged patient periods",
+        "New DoL conditions provisions (s75(2A)-(2I))",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-029",
+      "title": "Content Population - Discharge Process",
+      "priority": 1,
+      "description": "Populate database with discharge consultation changes (MHA 2025 s34)",
+      "acceptanceCriteria": [
+        "s23(2A): RC discharge consultation requirement",
+        "s23(2B): guardianship discharge consultations",
+        "s23(2C): CTO discharge consultations",
+        "Multi-disciplinary approach requirement",
+        "Community clinician role in CTO discharge",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-030",
+      "title": "Content Population - Part 3 Patients",
+      "priority": 1,
+      "description": "Populate database with criminal proceedings changes (MHA 2025 ss35-39, 48-50)",
+      "acceptanceCriteria": [
+        "s42(2A): conditional discharge with DoL conditions",
+        "s73 amendments: tribunal discharge with DoL conditions",
+        "s47 amendments: transfer conditions",
+        "New s47A, s48A: 28-day transfer target",
+        "New s48B: supplementary transfer provisions",
+        "s48(2)(d): updated immigration detention references",
+        "New Schedule A2: interim remand patients from Channel Islands/IoM",
+        "Places of safety: removal of police stations (ss48, 55, 135, 136)",
+        "Bail Act 1976 Schedule 1 amendments: remand for own protection",
+        "Part 3 community patient provisions (Schedule 1 amendments)",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-031",
+      "title": "Content Population - Independent Mental Health Advocates",
+      "priority": 1,
+      "description": "Populate database with IMHA changes (MHA 2025 s40, Sch 3)",
+      "acceptanceCriteria": [
+        "s118(1)(d): code guidance for IMHAs",
+        "s130A amendments: English qualifying patients",
+        "New s130CA: English qualifying informal patients",
+        "New s130CB: responsible LSSA",
+        "New s130CC: duty to notify providers",
+        "s130B amendments: expanded advocacy duties",
+        "New s130DA: duty to inform informal patients",
+        "Proactive advocacy requirement (s130B(2C)-(2D))",
+        "Help with complaints and involvement",
+        "Wales provisions maintained (s130J onwards)",
+        "Cross-reference to IMHA regulations",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-032",
+      "title": "Content Population - Information and Complaints",
+      "priority": 1,
+      "description": "Populate database with information duty changes (MHA 2025 ss41-44)",
+      "acceptanceCriteria": [
+        "s132(2A)-(2B): complaints information for detained patients",
+        "s132A amendments: complaints information for community patients",
+        "New s132B: information for conditionally discharged patients",
+        "New s130M: advance choice documents duty (England)",
+        "New s130N: advance choice documents duty (Wales)",
+        "ICB and Local Health Board responsibilities",
+        "12-month post-discharge focus for ACDs",
+        "Cross-reference to MCA advance decisions",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-033",
+      "title": "Content Population - After-care",
+      "priority": 1,
+      "description": "Populate database with s117 after-care changes (MHA 2025 ss45-46)",
+      "acceptanceCriteria": [
+        "s72(3)(a): tribunal power to recommend after-care planning",
+        "New s72(8): responsible after-care bodies definition",
+        "s117(2) amendment: written notice to end duty",
+        "New s117(3A): ordinary residence determination rules",
+        "Cross-reference to Care Act 2014 s39",
+        "Cross-reference to Social Services and Well-being (Wales) Act 2014",
+        "Cross-reference to Children Act 1989 s105(6)",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-034",
+      "title": "Content Population - Miscellaneous Provisions",
+      "priority": 1,
+      "description": "Populate database with other changes (MHA 2025 ss47-52)",
+      "acceptanceCriteria": [
+        "s72(4): guardianship tribunal burden of proof reversed",
+        "ss135-136: places of safety - police stations removed",
+        "Removal of s136A and s136B(3)",
+        "New s142C: Human Rights Act extension to private providers",
+        "s52 review: CQC notification duty for under-18s",
+        "Channel Islands/IoM removal provisions (ss83-85, 91)",
+        "Professional and simplified explanations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-035",
+      "title": "Content Population - Cross-References",
+      "priority": 2,
+      "description": "Populate all cross-reference data",
+      "acceptanceCriteria": [
+        "Mental Capacity Act 2005 cross-refs: advance decisions, LPAs, deputies, Court of Protection, capacity definition",
+        "Care Act 2014 cross-refs: s39 ordinary residence, s5 market shaping",
+        "Human Rights Act 1998 cross-refs: s6(3)(b) public functions",
+        "Children Act 1989 cross-refs: s105(6) ordinary residence, s8 child arrangements orders",
+        "Children and Families Act 2014 cross-refs: s21, s37 EHC plans",
+        "Social Services and Well-being (Wales) Act 2014 cross-refs",
+        "NHS Act 2006 cross-refs for commissioning bodies",
+        "Links to legislation.gov.uk for each cross-referenced Act",
+        "Brief explanation of relevance for each cross-reference"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-036",
+      "title": "Content Population - Case Law",
+      "priority": 2,
+      "description": "Populate existing case law that remains relevant",
+      "acceptanceCriteria": [
+        "Key cases on detention criteria: Winterwerp, HL v UK, DD v Lithuania",
+        "Nearest relative cases (noting NP replaces): JT v UK, R (E) v Bristol",
+        "Treatment cases: Herczegfalvy, Wilkinson",
+        "CTO cases: Welsh Ministers v PJ",
+        "After-care cases: R v Manchester CC ex p Stennett",
+        "Case citations in proper legal format",
+        "Brief summary of each case's continuing relevance",
+        "Flag where MHA 2025 addresses issues raised in case law"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-037",
+      "title": "Content Population - Wales-Specific Provisions",
+      "priority": 2,
+      "description": "Flag and explain all Wales-specific provisions",
+      "acceptanceCriteria": [
+        "s2 Code of Practice: Welsh Ministers powers",
+        "s118 amendments: appropriate national authority",
+        "s130N: advance choice documents (Wales)",
+        "Local Health Board responsibilities",
+        "Welsh IMHA provisions (ss130E-130L)",
+        "Senedd Cymru laying procedures",
+        "Clear inline flags: 'In Wales...' formatting",
+        "Wales-only filter in navigation"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-038",
+      "title": "Content Population - Glossary",
+      "priority": 2,
+      "description": "Comprehensive glossary of terms",
+      "acceptanceCriteria": [
+        "All defined terms from s145 MHA 1983 (as amended)",
+        "New definitions from MHA 2025: psychiatric disorder, autism, learning disability, nominated person, community clinician, appropriate medical treatment",
+        "Plain English explanations for each term",
+        "Links from glossary to relevant sections",
+        "Alphabetical and categorical sorting",
+        "Search within glossary"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-039",
+      "title": "Offline Access",
+      "priority": 3,
+      "description": "Enable offline access for mobile app",
+      "acceptanceCriteria": [
+        "Core content cached for offline viewing",
+        "Bookmarked items available offline",
+        "Clear indicator when offline",
+        "Sync when connection restored",
+        "Option to download all content for offline use"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-040",
+      "title": "PDF Export",
+      "priority": 3,
+      "description": "Export content as PDFs",
+      "acceptanceCriteria": [
+        "Export individual change as PDF",
+        "Export topic summary as PDF",
+        "Export flowchart as PDF",
+        "Export comparison table as PDF",
+        "LPS Law branding on exports",
+        "Proper formatting for print"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-041",
+      "title": "Accessibility Compliance",
+      "priority": 2,
+      "description": "Ensure WCAG 2.1 AA compliance",
+      "acceptanceCriteria": [
+        "Screen reader compatible",
+        "Keyboard navigation",
+        "Color contrast ratios meet AA standard",
+        "Text resizing up to 200%",
+        "Focus indicators visible",
+        "Alt text on all images and flowcharts",
+        "Captions on any video content",
+        "Skip navigation links"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-042",
+      "title": "Performance Optimization",
+      "priority": 3,
+      "description": "Optimize for fast loading and smooth experience",
+      "acceptanceCriteria": [
+        "Lighthouse score 90+ on mobile",
+        "Initial load under 3 seconds on 3G",
+        "Smooth scrolling and animations",
+        "Efficient image loading (WebP, lazy loading)",
+        "Code splitting for route-based loading"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-043",
+      "title": "Analytics Integration",
+      "priority": 3,
+      "description": "Track usage for content improvement",
+      "acceptanceCriteria": [
+        "Privacy-respecting analytics (e.g., Plausible)",
+        "Track: most viewed sections, search terms, navigation patterns",
+        "No personal data collection",
+        "Clear privacy policy",
+        "Cookie consent if required"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-044",
+      "title": "External Links Section",
+      "priority": 2,
+      "description": "Curated external resources",
+      "acceptanceCriteria": [
+        "Link to MHA 2025 on legislation.gov.uk",
+        "Link to MHA 1983 (as amended) on legislation.gov.uk",
+        "Link to government implementation timeline when published",
+        "Link to current Code of Practice",
+        "Link to MCA 2005 on legislation.gov.uk",
+        "Link to BAILII for case law",
+        "Link to Care Act 2014",
+        "Link to relevant NHS guidance",
+        "Links open in new tab with appropriate labeling"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-045",
+      "title": "Content Management System",
+      "priority": 3,
+      "description": "Simple CMS for content updates",
+      "acceptanceCriteria": [
+        "Admin interface for content updates",
+        "Markdown support for content entry",
+        "Preview before publish",
+        "Ability to update: change descriptions, implementation dates, case law",
+        "Ability to add new commencement orders as published",
+        "Audit trail of changes",
+        "No developer needed for content updates"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-046",
+      "title": "Testing and QA",
+      "priority": 2,
+      "description": "Comprehensive testing",
+      "acceptanceCriteria": [
+        "Unit tests for core functions",
+        "Integration tests for API",
+        "E2E tests for critical user journeys",
+        "Cross-browser testing: Chrome, Safari, Firefox, Edge",
+        "Mobile testing: iOS Safari, Android Chrome",
+        "Accessibility testing with screen readers",
+        "Content accuracy review by legal professional"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US-047",
+      "title": "Documentation",
+      "priority": 3,
+      "description": "Technical and user documentation",
+      "acceptanceCriteria": [
+        "README with setup instructions",
+        "API documentation",
+        "Content structure documentation",
+        "Deployment guide",
+        "User guide for families/carers section"
+      ],
+      "passes": false
+    }
+  ],
+  "completionPromise": "All user stories implemented with passes: true",
+  "notes": {
+    "contentSources": [
+      "Mental Health Act 2025 (c.33) - full text",
+      "Mental Health Act 1983 (c.20) as currently in force - Jones' Mental Health Act Manual 26th Edition",
+      "Explanatory Notes to Mental Health Act 2025"
+    ],
+    "keyChangeSummary": {
+      "nominatedPerson": "Replaces Nearest Relative with patient-appointed Nominated Person",
+      "autismLD": "Cannot detain under s3 for autism/learning disability alone - psychiatric disorder required",
+      "detentionGrounds": "New 'serious harm' test replacing 'health/safety/protection of others'",
+      "treatmentConsent": "New s57A for treatment against capacitous refusal, strengthened SOAD process",
+      "detentionPeriods": "Initial s3 period now 3 months (was 6), more frequent reviews",
+      "tribunalPeriods": "s2 application 21 days (was 14), s3 application 3 months (was 6)",
+      "cto": "New community clinician role, stricter necessity test for conditions",
+      "imha": "Extended to informal patients, proactive duty to offer",
+      "aftercare": "Written notice required to end s117 duty",
+      "placesOfSafety": "Police stations no longer places of safety",
+      "hra": "Private providers delivering NHS mental health care now public authorities"
+    },
+    "implementationNotes": "MHA 2025 received Royal Assent 18 December 2025. Some provisions in force from that date, others require commencement orders. ss30(2), 32, 35, 36(1), 36(3)(b), 38, 39 in force 2 months after Royal Assent."
+  }
+}
